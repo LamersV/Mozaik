@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/cli", "crates/mcp", "app/src-tauri"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+authors = ["LamersV"]
+license = "MIT"
+repository = "https://github.com/LamersV/Mozaik"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "1"
+tokio = { version = "1", features = ["full"] }
+base64 = "0.22"
+winresource = "0.1"
+mozaik-core = { path = "crates/core" }
+
+# decodificar/redimensionar imagem em debug sem otimizacao e lento demais
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3

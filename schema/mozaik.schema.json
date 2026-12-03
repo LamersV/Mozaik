@@ -1,0 +1,567 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "backgrounds": {
+      "additionalProperties": {
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "textBox": {
+            "description": "Área de texto [x0, y0, x1, y1] em frações (0..1). Ausente = detectar a área clara.",
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "src"
+        ],
+        "type": "object"
+      },
+      "default": {},
+      "description": "Fundos para telas de texto/palavra, por id (ex.: \"fundo-1\").",
+      "type": "object"
+    },
+    "export": {
+      "default": {
+        "dir": "video_final",
+        "name": "video"
+      },
+      "properties": {
+        "dir": {
+          "default": "video_final",
+          "description": "Pasta de saída (relativa ao projeto).",
+          "type": "string"
+        },
+        "name": {
+          "default": "video",
+          "description": "Nome base do arquivo (sem extensão).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "music": {
+      "default": {
+        "fades": {
+          "end": 5.0,
+          "intoVideo": 3.0,
+          "outOfVideo": 3.0,
+          "start": 3.0
+        },
+        "loopCrossfade": 4.0,
+        "minZone": 8.0,
+        "stretchTolerance": 0.08,
+        "tracks": []
+      },
+      "properties": {
+        "fades": {
+          "default": {
+            "end": 5.0,
+            "intoVideo": 3.0,
+            "outOfVideo": 3.0,
+            "start": 3.0
+          },
+          "properties": {
+            "end": {
+              "default": 5.0,
+              "description": "Desce no final.",
+              "format": "double",
+              "type": "number"
+            },
+            "intoVideo": {
+              "default": 3.0,
+              "description": "Desce ao entrar nos vídeos (a música fica muda durante eles).",
+              "format": "double",
+              "type": "number"
+            },
+            "outOfVideo": {
+              "default": 3.0,
+              "description": "Sobe ao voltar para as imagens.",
+              "format": "double",
+              "type": "number"
+            },
+            "start": {
+              "default": 3.0,
+              "description": "Sobe no começo do vídeo.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "loopCrossfade": {
+          "default": 4.0,
+          "format": "double",
+          "type": "number"
+        },
+        "minZone": {
+          "default": 8.0,
+          "description": "Zonas mais curtas que isso ficam sem música.",
+          "format": "double",
+          "type": "number"
+        },
+        "stretchTolerance": {
+          "default": 0.08,
+          "description": "Se a música inteira couber na zona com até esta diferença, o andamento é ajustado\n(sem mudar o tom) para o final natural coincidir; senão a música repete com emenda.",
+          "format": "double",
+          "type": "number"
+        },
+        "tracks": {
+          "default": [],
+          "description": "Faixas usadas em sequência pelas zonas de música (trechos sem vídeo).",
+          "items": {
+            "properties": {
+              "loudness": {
+                "default": -17.0,
+                "description": "Volume alvo (LUFS).",
+                "format": "double",
+                "type": "number"
+              },
+              "src": {
+                "default": "",
+                "type": "string"
+              },
+              "trimSilence": {
+                "default": true,
+                "description": "Corta silêncio no início e no fim do arquivo antes de encaixar.",
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "name": {
+      "type": "string"
+    },
+    "output": {
+      "default": {
+        "fps": 30,
+        "height": 1080,
+        "sampleRate": 48000,
+        "width": 1920
+      },
+      "properties": {
+        "fps": {
+          "default": 30,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "height": {
+          "default": 1080,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sampleRate": {
+          "default": 48000,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width": {
+          "default": 1920,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "revision": {
+      "default": 0,
+      "description": "Incrementada a cada gravação; usada para detectar edição concorrente (app x MCP).",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "rules": {
+      "default": {
+        "collageDuration": 3.5,
+        "fadeIn": 1.0,
+        "fadeOut": 3.0,
+        "photoDuration": 2.0,
+        "textDuration": {
+          "lead": 2.5,
+          "min": 6.0,
+          "transition": 1.0,
+          "wordsPerSecond": 2.8
+        },
+        "titleDuration": 6.0,
+        "transitions": {
+          "default": 0.5,
+          "involvesText": 1.0,
+          "sectionChange": 1.0,
+          "type": "fade",
+          "videoToVideo": 0.8
+        },
+        "videoLoudness": -16.0,
+        "videoSpeed": 1.25,
+        "wordDuration": 7.0
+      },
+      "properties": {
+        "collageDuration": {
+          "default": 3.5,
+          "format": "double",
+          "type": "number"
+        },
+        "fadeIn": {
+          "default": 1.0,
+          "description": "Imagem surge do preto no início (s).",
+          "format": "double",
+          "type": "number"
+        },
+        "fadeOut": {
+          "default": 3.0,
+          "description": "Imagem escurece no final (s).",
+          "format": "double",
+          "type": "number"
+        },
+        "photoDuration": {
+          "default": 2.0,
+          "format": "double",
+          "type": "number"
+        },
+        "textDuration": {
+          "default": {
+            "lead": 2.5,
+            "min": 6.0,
+            "transition": 1.0,
+            "wordsPerSecond": 2.8
+          },
+          "description": "Tempo de tela do texto: max(min, palavras/wordsPerSecond + lead + transition).",
+          "properties": {
+            "lead": {
+              "default": 2.5,
+              "description": "Tempo para olhar a tela e começar a ler.",
+              "format": "double",
+              "type": "number"
+            },
+            "min": {
+              "default": 6.0,
+              "format": "double",
+              "type": "number"
+            },
+            "transition": {
+              "default": 1.0,
+              "description": "Parte do tempo \"comida\" pela transição.",
+              "format": "double",
+              "type": "number"
+            },
+            "wordsPerSecond": {
+              "default": 2.8,
+              "description": "2.8 = leitura média (~170 palavras/min).",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "titleDuration": {
+          "default": 6.0,
+          "format": "double",
+          "type": "number"
+        },
+        "transitions": {
+          "default": {
+            "default": 0.5,
+            "involvesText": 1.0,
+            "sectionChange": 1.0,
+            "type": "fade",
+            "videoToVideo": 0.8
+          },
+          "description": "Duração da transição (fade cruzado) conforme a situação. A primeira regra que casar vence:\ntroca de seção, envolve texto/título/palavra, vídeo→vídeo, demais.",
+          "properties": {
+            "default": {
+              "default": 0.5,
+              "format": "double",
+              "type": "number"
+            },
+            "involvesText": {
+              "default": 1.0,
+              "format": "double",
+              "type": "number"
+            },
+            "sectionChange": {
+              "default": 1.0,
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "default": "fade",
+              "description": "Tipo de transição do xfade do ffmpeg (fade, dissolve, wipeleft, slideright...).",
+              "type": "string"
+            },
+            "videoToVideo": {
+              "default": 0.8,
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "videoLoudness": {
+          "default": -16.0,
+          "description": "Volume alvo dos vídeos (LUFS).",
+          "format": "double",
+          "type": "number"
+        },
+        "videoSpeed": {
+          "default": 1.25,
+          "description": "Velocidade padrão dos vídeos (1.25 = 25% mais rápido, voz no tom natural).",
+          "format": "double",
+          "type": "number"
+        },
+        "wordDuration": {
+          "default": 7.0,
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "schema": {
+      "default": 1,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sections": {
+      "default": [],
+      "items": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "description": "Um cartão do storyboard. Os campos usados dependem do `type`:\ntitle/photo/video: `src`; collage: `srcs`; text/word: `text` + `background`.",
+              "properties": {
+                "background": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "columns": {
+                  "description": "Colagem: colunas da grade (padrão: 3 em pé, 2 deitadas).",
+                  "format": "uint32",
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "duration": {
+                  "description": "Duração fixa (s). Ausente = regra (fotos, texto por leitura, vídeo inteiro).",
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "fill": {
+                  "description": "Palavra: fração da área ocupada pelas letras (padrão 0.62).",
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "speed": {
+                  "description": "Velocidade do vídeo (sobrescreve rules.videoSpeed).",
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "src": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "srcs": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "text": {
+                  "description": "Texto da tela; parágrafos separados por quebra de linha.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "transitionIn": {
+                  "description": "Duração da transição de entrada (s), sobrescrevendo as regras.",
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "oneOf": [
+                    {
+                      "const": "title",
+                      "description": "Imagem pronta ocupando a tela inteira (ex.: abertura).",
+                      "type": "string"
+                    },
+                    {
+                      "const": "text",
+                      "description": "Parágrafos sobre um fundo, com tamanho de letra automático.",
+                      "type": "string"
+                    },
+                    {
+                      "const": "word",
+                      "description": "Uma palavra gigante centralizada no fundo (ex.: \"FIM\").",
+                      "type": "string"
+                    },
+                    {
+                      "const": "photo",
+                      "description": "Foto inteira sobre fundo desfocado da própria foto.",
+                      "type": "string"
+                    },
+                    {
+                      "const": "collage",
+                      "description": "Grade de fotos com moldura branca e sombra.",
+                      "type": "string"
+                    },
+                    {
+                      "const": "video",
+                      "description": "Vídeo com áudio original (a trilha fica muda).",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "style": {
+      "default": {
+        "font": "C:/Windows/Fonts/comicbd.ttf",
+        "lineHeight": 1.3200000524520874,
+        "maxFontSize": 88,
+        "minFontSize": 28,
+        "paddingX": 0.05000000074505806,
+        "paddingY": 0.07000000029802322,
+        "paragraphGap": 0.550000011920929,
+        "textColor": "#265C1C",
+        "uppercase": true,
+        "warnFontSize": 48
+      },
+      "properties": {
+        "font": {
+          "default": "C:/Windows/Fonts/comicbd.ttf",
+          "description": "Arquivo de fonte (TTF/OTF).",
+          "type": "string"
+        },
+        "lineHeight": {
+          "default": 1.3200000524520874,
+          "description": "Altura da linha, em múltiplos do tamanho da fonte.",
+          "format": "float",
+          "type": "number"
+        },
+        "maxFontSize": {
+          "default": 88,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "minFontSize": {
+          "default": 28,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "paddingX": {
+          "default": 0.05000000074505806,
+          "description": "Margem interna da área de texto (fração da largura/altura da área).",
+          "format": "float",
+          "type": "number"
+        },
+        "paddingY": {
+          "default": 0.07000000029802322,
+          "format": "float",
+          "type": "number"
+        },
+        "paragraphGap": {
+          "default": 0.550000011920929,
+          "description": "Espaço entre parágrafos, em múltiplos do tamanho da fonte.",
+          "format": "float",
+          "type": "number"
+        },
+        "textColor": {
+          "default": "#265C1C",
+          "description": "Cor do texto, \"#RRGGBB\".",
+          "type": "string"
+        },
+        "uppercase": {
+          "default": true,
+          "description": "Textos sempre em MAIÚSCULAS.",
+          "type": "boolean"
+        },
+        "warnFontSize": {
+          "default": 48,
+          "description": "Abaixo disso a tela recebe alerta (letra pequena para projetor).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "Project",
+  "type": "object"
+}

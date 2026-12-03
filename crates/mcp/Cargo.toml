@@ -1,0 +1,26 @@
+[package]
+name = "mozaik-mcp"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Mozaik: servidor MCP (stdio) para o Claude montar, renderizar e conferir vídeos"
+
+[[bin]]
+name = "mozaik-mcp"
+path = "src/main.rs"
+
+[dependencies]
+mozaik-core.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+tokio.workspace = true
+base64.workspace = true
+rmcp = { version = "3", features = ["server", "transport-io", "macros"] }
+
+[build-dependencies]
+winresource.workspace = true

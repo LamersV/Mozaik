@@ -1,0 +1,22 @@
+[package]
+name = "mozaik-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Mozaik: linha de comando (render, estimativa, prévias, QA)"
+
+[[bin]]
+name = "mozaik"
+path = "src/main.rs"
+
+[dependencies]
+mozaik-core.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+clap = { version = "4", features = ["derive"] }
+
+[build-dependencies]
+winresource.workspace = true

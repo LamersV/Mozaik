@@ -1,0 +1,35 @@
+{
+  "name": "mozaik-app",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "author": "LamersV",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "tauri": "node scripts/tauri.mjs",
+    "gen:schema": "cargo run -q -p mozaik-cli -- schema -o ../schema/mozaik.schema.json && json-schema-to-zod -i ../schema/mozaik.schema.json -o src/schema/mozaik.zod.ts -n projectSchema -t Project",
+    "sidecars": "node scripts/sidecars.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.46",
+    "vue-draggable-plus": "^0.6.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "json-schema-to-zod": "^2.8.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.3.14"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LamersV/Mozaik.git"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Festa de fim de ano",
+  "backgroundsDir": "Fundos",
+  "backgroundBoxes": {
+    "fundo-1": [0.10, 0.13, 0.89, 0.84]
+  },
+  "firstIsTitle": true,
+  "textBackgrounds": { "2": "fundo-1", "5": "fundo-2" },
+  "textSplits": {
+    "5": [
+      { "paragraphs": [0], "background": "fundo-1" },
+      { "paragraphs": [1, 2], "background": "fundo-2" }
+    ]
+  },
+  "autoSplitBelow": 56,
+  "collageMinPhotos": 20,
+  "collagePortrait": 6,
+  "collageLandscape": 4,
+  "videoSpeed": 1.25,
+  "music": ["musica/trilha.mp3"],
+  "ending": { "text": "FIM", "background": "fundo-1", "duration": 7 },
+  "export": { "dir": "video_final", "name": "Festa" }
+}
