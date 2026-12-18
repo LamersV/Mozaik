@@ -84,6 +84,8 @@ Com o duplo clique num `.mzk`, o projeto abre no Mozaik. Se o app já estiver ab
    - 📱 **WhatsApp**: 720p, até cerca de 98 MB;
    - ⚡ **Rascunho**: 540p, rápido.
 
+   O tamanho de cada preset vale para o lado menor, então a proporção do projeto é mantida. Um projeto em pé (por exemplo, `output` 1080×1440) sai em 720×960 no WhatsApp e em 540×720 no rascunho.
+
 O app observa o arquivo do projeto. Se o Claude alterar o arquivo pelo MCP, o app recarrega sozinho; se você tiver alterações não salvas, ele mostra um aviso em vez de recarregar. Cada gravação incrementa o campo `revision`, então uma gravação feita em cima de uma versão antiga é recusada em vez de sobrescrever a outra.
 
 Atalhos do app: `Ctrl+S` salva, `Ctrl+Z` / `Ctrl+Y` desfazem e refazem, `←` / `→` trocam de cartão, `Ctrl+D` duplica, `Delete` remove e `Esc` fecha o player.

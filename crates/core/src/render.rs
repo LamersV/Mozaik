@@ -25,8 +25,8 @@ const TEXT_ENGINE_VERSION: u32 = 4;
 
 pub const PRESETS: &[(&str, &str)] = &[
     ("projetor-1080p", "Projetor/TV 1080p, alta qualidade"),
-    ("whatsapp-100mb", "WhatsApp 720p, menos de 100 MB (enviar como Documento)"),
-    ("rascunho-540p", "Rascunho 540p rápido, para conferir"),
+    ("whatsapp-100mb", "WhatsApp 720p (lado menor, mantém a proporção), menos de 100 MB (enviar como Documento)"),
+    ("rascunho-540p", "Rascunho 540p rápido (lado menor, mantém a proporção), para conferir"),
 ];
 
 /// Callback de progresso: (etapa, fração geral 0..1, mensagem).
@@ -515,7 +515,8 @@ impl Renderer {
             r.fade_out
         );
         if draft {
-            extra_v.push_str(",scale=960:540");
+            let (w, h) = self.scaled_output(540);
+            extra_v.push_str(&format!(",scale={w}:{h}"));
         }
         let block_durs: Vec<f64> = blocks.iter().map(|b| b.1).collect();
         let block_trans: Vec<f64> = blocks.iter().skip(1).map(|b| trans[b.2 - 1]).collect();
@@ -573,18 +574,25 @@ impl Renderer {
         Ok(out)
     }
 
-    /// 720p, x264 em 2 passadas, com bitrate calculado para ficar abaixo de 100 MB.
+    /// Dimensões da saída reduzidas para o lado menor ter `short` px, mantendo a proporção
+    /// (deitado 1920x1080 → 1280x720; em pé 1080x1440 → 720x960). Nunca amplia; lados pares.
+    fn scaled_output(&self, short: u32) -> (u32, u32) {
+        scale_to_short_side(self.project.output.width, self.project.output.height, short)
+    }
+
+    /// 720p (lado menor), x264 em 2 passadas, com bitrate calculado para ficar abaixo de 100 MB.
     fn whatsapp(&self, master: &Path, total: f64, progress: &(dyn Fn(f64) + Sync)) -> Result<PathBuf> {
         let alvo_bytes = 97_500_000.0;
         let audio = 128_000.0;
         let video_kbps = (((alvo_bytes * 8.0 / total) - audio) * 0.985 / 1000.0).floor().max(300.0) as u64;
-        let key = hash_hex(&format!("wa|{}|{video_kbps}", master.display()));
+        let (w, h) = self.scaled_output(720);
+        let vf = format!("scale={w}:{h}:flags=lanczos");
+        let key = hash_hex(&format!("wa|{}|{video_kbps}|{vf}", master.display()));
         let dest = self.cache.join("masters").join(format!("{key}_wa.mp4"));
         if dest.exists() {
             return Ok(dest);
         }
         let passlog = self.cache.join("masters").join(format!("{key}_2pass"));
-        let vf = "scale=1280:720:flags=lanczos".to_string();
         let common = |pass: &str| -> Vec<String> {
             vec![
                 "-i".into(),
@@ -620,6 +628,30 @@ impl Renderer {
             let _ = std::fs::remove_file(PathBuf::from(format!("{}-0.{e}", passlog.display())));
         }
         Ok(dest)
+    }
+}
+
+fn scale_to_short_side(w: u32, h: u32, short: u32) -> (u32, u32) {
+    let menor = w.min(h).max(1);
+    if menor <= short {
+        return (w & !1, h & !1);
+    }
+    let f = short as f64 / menor as f64;
+    let par = |x: u32| (((x as f64 * f) / 2.0).round() as u32 * 2).max(2);
+    (par(w), par(h))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::scale_to_short_side;
+
+    #[test]
+    fn escala_mantem_proporcao() {
+        assert_eq!(scale_to_short_side(1920, 1080, 720), (1280, 720));
+        assert_eq!(scale_to_short_side(1080, 1440, 720), (720, 960));
+        assert_eq!(scale_to_short_side(1080, 1920, 720), (720, 1280));
+        assert_eq!(scale_to_short_side(1920, 1080, 540), (960, 540));
+        assert_eq!(scale_to_short_side(640, 480, 720), (640, 480));
     }
 }
 
